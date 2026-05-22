@@ -1,0 +1,14 @@
+<think>
+I need to solve x² + 5x + 6 = 0.
+
+Let me think about this step by step. First, I'll try to factor the quadratic.
+
+I need two numbers that multiply to 6 and add to 5. Those would be 2 and 3.
+
+So x² + 5x + 6 = (x + 2)(x + 3) = 0.
+
+Let me verify: (x+2)(x+3) = x² + 3x + 2x + 6 = x² + 5x + 6 ✓
+
+Therefore x = -2 or x = -3.
+</think>
+</think>The solutions are x = -2 and x = -3.

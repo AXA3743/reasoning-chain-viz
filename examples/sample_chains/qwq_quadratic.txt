@@ -1,0 +1,20 @@
+<think>
+Let me solve x² + 5x + 6 = 0.
+
+I'll try factoring first. Looking for two numbers that multiply to 6 and add to 5.
+
+2 × 3 = 6 and 2 + 3 = 5. Perfect.
+
+So: (x + 2)(x + 3) = 0
+
+That gives x = -2 or x = -3.
+
+Let me double-check this is correct by expanding:
+(x+2)(x+3) = x² + 3x + 2x + 6 = x² + 5x + 6 ✓
+
+Let me also verify the roots:
+(-2)² + 5(-2) + 6 = 4 - 10 + 6 = 0 ✓
+(-3)² + 5(-3) + 6 = 9 - 15 + 6 = 0 ✓
+
+Both verifications pass. I'm confident in this answer.
+</think>The solutions are x = -2 and x = -3.

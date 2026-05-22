@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --bg-card: #161b22;
+            --bg-hover: #1c2128;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --accent: #58a6ff;
+            --green: #3fb950;
+            --yellow: #d29922;
+            --red: #f85149;
+            --purple: #bc8cff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--accent), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header .subtitle { color: var(--text-dim); font-size: 1.1rem; margin-top: 0.5rem; }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .metric-card:hover { border-color: var(--accent); }
+        .metric-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+        .metric-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.3rem; }
+
+        section { margin-bottom: 2rem; }
+        section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background: var(--bg);
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td { padding: 0.8rem 1rem; border-top: 1px solid var(--border); }
+        .step-row:hover { background: var(--bg-hover); }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge.planning { background: rgba(88,166,255,0.15); color: var(--accent); }
+        .badge.calculation { background: rgba(210,153,34,0.15); color: var(--yellow); }
+        .badge.verification { background: rgba(63,185,80,0.15); color: var(--green); }
+        .badge.reflection { background: rgba(188,140,255,0.15); color: var(--purple); }
+        .badge.conclusion { background: rgba(88,166,255,0.15); color: var(--accent); }
+        .badge.exploration { background: rgba(139,148,158,0.15); color: var(--text-dim); }
+        .badge.self_correction { background: rgba(248,81,73,0.15); color: var(--red); }
+
+        .conf-bar {
+            width: 80px; height: 8px;
+            background: var(--bg); border-radius: 4px;
+            overflow: hidden; display: inline-block; vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+        .conf-fill { height: 100%; border-radius: 4px; }
+        .conf-fill.high { background: var(--green); }
+        .conf-fill.medium { background: var(--yellow); }
+        .conf-fill.low { background: var(--red); }
+        .conf-text { font-size: 0.85rem; color: var(--text-dim); }
+
+        .dist-row { display: flex; align-items: center; margin-bottom: 0.5rem; }
+        .dist-label { width: 120px; font-size: 0.85rem; color: var(--text-dim); text-transform: capitalize; }
+        .dist-bar-bg {
+            flex: 1; height: 20px;
+            background: var(--bg); border-radius: 4px;
+            overflow: hidden; margin: 0 1rem;
+        }
+        .dist-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--purple));
+            border-radius: 4px;
+        }
+        .dist-pct { width: 40px; text-align: right; font-size: 0.85rem; color: var(--text-dim); }
+
+        .final-answer {
+            background: rgba(63,185,80,0.1);
+            border: 1px solid var(--green);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .final-answer h3 { color: var(--green); margin-bottom: 0.5rem; }
+
+        .summary-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .summary-box p { color: var(--text-dim); line-height: 1.8; }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 {{ title }}</h1>
+            <p class="subtitle">Chain-of-Thought Reasoning Analysis</p>
+        </header>
+
+        <section>
+            <h2>📊 Overview Metrics</h2>
+            <div class="metrics-grid">
+                {{ metrics_html }}
+            </div>
+        </section>
+
+        <section>
+            <h2>🌳 Reasoning Steps</h2>
+            <table>
+                <thead>
+                    <tr><th>#</th><th>Type</th><th>Content</th><th>Confidence</th></tr>
+                </thead>
+                <tbody>
+                    {{ step_rows }}
+                </tbody>
+            </table>
+            {{ final_answer_html }}
+        </section>
+
+        <section>
+            <h2>📈 Pattern Distribution</h2>
+            <div class="distribution">
+                {{ distribution_bars }}
+            </div>
+        </section>
+
+        <section>
+            <h2>💡 Analysis Summary</h2>
+            <div class="summary-box">
+                <p>{{ summary }}</p>
+            </div>
+        </section>
+
+        <footer>
+            Generated by <a href="https://github.com/AXA3743/reasoning-chain-viz">Reasoning Chain Viz</a>
+        </footer>
+    </div>
+</body>
+</html>

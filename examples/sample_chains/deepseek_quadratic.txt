@@ -1,0 +1,22 @@
+<think>
+The user wants to solve x² + 5x + 6 = 0.
+
+I can approach this multiple ways. Let me use the quadratic formula to be thorough.
+
+For ax² + bx + c = 0, x = (-b ± √(b²-4ac)) / 2a
+
+Here a=1, b=5, c=6.
+
+Discriminant: b²-4ac = 25-24 = 1
+√1 = 1
+
+x = (-5 ± 1) / 2
+x₁ = (-5+1)/2 = -4/2 = -2
+x₂ = (-5-1)/2 = -6/2 = -3
+
+Let me verify by substitution:
+x=-2: 4 - 10 + 6 = 0 ✓
+x=-3: 9 - 15 + 6 = 0 ✓
+
+Both check out.
+</think>The solutions are x = -2 and x = -3.

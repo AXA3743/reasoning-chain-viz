@@ -1,0 +1,24 @@
+<think>
+I need to find how many ways to arrange the letters in BANANA.
+
+The word BANANA has 6 letters: B(1), A(3), N(2).
+
+Using the multinomial formula: 6! / (1! × 3! × 2!)
+
+Let me calculate:
+6! = 720
+3! = 6
+2! = 2
+1! = 1
+
+720 / (1 × 6 × 2) = 720 / 12 = 60
+
+Wait, let me verify this differently. 
+Choose 1 position for B out of 6: C(6,1) = 6
+Choose 3 positions for A out of remaining 5: C(5,3) = 10
+Remaining 2 positions go to N: C(2,2) = 1
+
+Total: 6 × 10 × 1 = 60 ✓
+
+That confirms 60 arrangements.
+</think></think>There are 60 distinct arrangements of the letters in BANANA.
